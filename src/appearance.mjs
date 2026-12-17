@@ -118,7 +118,6 @@ export function installAppearance(button, onThemeChange) {
     root.dataset.foreground = prefs.foreground;
     root.dataset.accent = prefs.accent;
     root.dataset.theme = prefs.foreground;
-    document.body.dataset.theme = prefs.foreground;
     onThemeChange(prefs.foreground);
     root.style.setProperty('--foreground-opacity', String(prefs.opacity / 100));
     document.body.classList.toggle('appearance-clear', prefs.opacity === 0);

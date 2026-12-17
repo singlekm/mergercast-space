@@ -27,7 +27,7 @@ test('Domain types use shared registry defaults',()=>{
 });
 test('Explicit choices, opacity and reset',()=>{
   const s=setup('mergercast.space',{background:'none',foreground:'parchment',accent:'green',opacity:150});
-  assert.equal(s.root.style['--central-background'],'none');assert.equal(s.body.classList['background-hidden'],true);assert.equal(s.root.dataset.theme,'parchment');assert.equal(s.root.style['--foreground-opacity'],'1');
+  assert.equal(s.root.style['--central-background'],'none');assert.equal(s.body.classList['background-hidden'],true);assert.equal(s.root.dataset.theme,'parchment');assert.equal(s.body.dataset.theme,undefined);assert.equal(s.root.style['--foreground-opacity'],'1');
   const range=s.elements['#appearance-opacity'];range.value='0';range.listeners.input();assert.equal(s.root.style['--foreground-opacity'],'0');assert.equal(s.saved().opacity,0);
   const bg=s.elements['#appearance-background'];bg.value='golden';bg.listeners.change();assert.match(s.root.style['--central-background'],/golden.webp/);assert.equal(s.body.classList['background-hidden'],false);
   s.elements['[data-action="reset"]'].listeners.click();assert.deepEqual(s.saved(),{background:'auto',foreground:'space',accent:'gold',opacity:50});assert.match(s.root.style['--central-background'],/celestial.webp/);s.stop();
