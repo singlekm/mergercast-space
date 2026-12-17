@@ -1,0 +1,103 @@
+/* Shared Apex appearance. Independent background, foreground surface, accent and opacity. */
+:root {
+  --foreground-opacity: .5;
+  --appearance-rgb: 13 20 38; --appearance-bg: #080d19; --appearance-fg: #f8f8fa;
+  --appearance-muted: #dce2ed; --appearance-line: rgb(239 240 249/.31); --appearance-field: #141d30;
+  --appearance-accent: #ecd09a; --appearance-shadow: 0 1px 5px #000b;
+  color-scheme: dark;
+}
+:root[data-foreground="obsidian"] {
+  --appearance-rgb: 8 8 10; --appearance-bg: #08080a; --appearance-field: #17171a;
+}
+:root[data-foreground="parchment"] {
+  color-scheme: light;
+  --appearance-rgb: 247 239 221; --appearance-bg: #f6eedc; --appearance-fg: #241d14;
+  --appearance-muted: #49382a; --appearance-line: rgb(68 51 36/.32); --appearance-field: #faf3e5;
+  --appearance-accent: #765307; --appearance-shadow: 0 1px 5px #fff9;
+}
+:root[data-accent="crimson"] { --appearance-accent: #ffa9bc; }
+:root[data-accent="indigo"] { --appearance-accent: #b5bfff; }
+:root[data-accent="gold"] { --appearance-accent: #ecd09a; }
+:root[data-accent="green"] { --appearance-accent: #a0e3b3; }
+:root[data-accent="grey"] { --appearance-accent: #d4d8e3; }
+:root[data-foreground="parchment"][data-accent="crimson"] { --appearance-accent: #8b1534; }
+:root[data-foreground="parchment"][data-accent="indigo"] { --appearance-accent: #333c97; }
+:root[data-foreground="parchment"][data-accent="gold"] { --appearance-accent: #765307; }
+:root[data-foreground="parchment"][data-accent="green"] { --appearance-accent: #1c6140; }
+:root[data-foreground="parchment"][data-accent="grey"] { --appearance-accent: #4b505b; }
+
+/* The landing page is a single viewport background. Keep technical scene colors independent. */
+:root[data-foreground]{
+  --bg:var(--appearance-bg);--text:var(--appearance-fg);--fg:var(--appearance-fg);
+  --muted:var(--appearance-muted);--line:var(--appearance-line);--panel:var(--appearance-field);
+  --gold:var(--appearance-accent);--cin-gold:var(--appearance-accent);--accent:var(--appearance-accent);
+  --field:var(--appearance-field);--glass:rgb(var(--appearance-rgb) / var(--foreground-opacity));
+  color:var(--text);background:var(--bg);scrollbar-color:var(--line) transparent;
+}
+:root[data-foreground] body{background:var(--bg)!important;color:var(--text)}
+:root[data-foreground] body::before{
+  background:var(--central-background,url("https://backgrounds.mergercast.com/canyons/celestial.webp")) center center/cover no-repeat, var(--bg) url("/brand/satellite-hero.webp") center center/cover no-repeat;
+}
+:root[data-foreground] body::after{
+  background:linear-gradient(90deg,rgb(var(--appearance-rgb)/.90) 0%,rgb(var(--appearance-rgb)/.62) 41%,rgb(var(--appearance-rgb)/.08) 100%),linear-gradient(0deg,rgb(var(--appearance-rgb)/.6),transparent 55%);
+  opacity:var(--foreground-opacity);
+}
+:root[data-foreground] body.background-hidden::before,:root[data-foreground] body.background-hidden::after{display:none}
+:root[data-foreground] :is(.cin-header,.cin-cap,.cin-experiences>a,.cin-experiences>article,footer){
+  background:var(--glass);color:var(--text);border-color:var(--line);
+}
+:root[data-foreground] :is(.cin-header,.cin-cap,.cin-experiences>a,footer){backdrop-filter:blur(4px)}
+:root[data-foreground] body.appearance-clear :is(.cin-header,.cin-cap,.cin-experiences>a,footer){backdrop-filter:none}
+:root[data-foreground] :is(.cin-nav,.cin-nav a,.cin-resource-button,.cin-search,.cin-menu,.cin-header .ghost,.cin-hero,.cin-cap i,.cin-experiences h2){color:var(--text)}
+:root[data-foreground] :is(.cin-hero h1,.cin-hero p.legacy-sub,.cin-hero p.legacy-detail,.cin-kicker,.cin-disclosure,.cin-cap,.cin-experiences h2,.cin-experiences p,.cin-experiences small,footer){text-shadow:var(--appearance-shadow)}
+:root[data-foreground] :is(.cin-hero p.legacy-sub,.cin-hero p.legacy-detail,.cin-disclosure,.cin-experiences p){color:var(--muted)}
+:root[data-foreground] :is(.cin-kicker i,.cin-dots button[aria-pressed=true],.intro-replay i){background:var(--gold)}
+:root[data-foreground] :is(.cin-brand small,.cin-cap i,.cin-experiences small,.cin-experiences span,.mcp-legacy-tags b,.mcp-experience:hover h2,.cin-header .cin-outline,.cin-experiences .mcp-why-link){color:var(--gold)}
+:root[data-foreground] :is(.cin-nav .cin-home-link,.cin-nav a:hover,.cin-nav a:focus-visible,.cin-header .cin-outline,.cin-experiences span,.cin-cap:hover,.cin-experiences>a:hover,.cin-outline:hover,.intro-replay:hover){border-color:var(--gold)}
+:root[data-foreground] .cin-gold{color:var(--bg);background:var(--gold);border-color:var(--gold)}
+:root[data-foreground] .cin-gold:hover{filter:brightness(.9)}
+:root[data-foreground] :is(.cin-outline,.cin-dots .cin-cycle-control){color:var(--text);background:var(--glass);border-color:var(--line)}
+:root[data-foreground] .cin-tile-art:after{background:linear-gradient(90deg,transparent 80%,var(--glass) 100%)}
+:root[data-foreground] :is(.cin-searchbox,.cin-flyout,.cin-searchbox input){color:var(--text);background:var(--field);border-color:var(--line)}
+:root[data-foreground] :is(.fade-surface,.fade-content .panel,.mcp-asset){background:var(--field);color:var(--text);border-color:var(--line)}
+:root[data-foreground] :is(.cin-cap,.cin-experiences a,.cin-dots button,.ghost,select,input):focus-visible{outline-color:var(--gold)}
+:root[data-foreground] .cin-header #appearance-open{color:var(--gold);border-color:var(--line)}
+#appearance-open {
+  display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0;
+  white-space: nowrap; color: var(--gold); font-size: 12px;
+  padding: 8px 10px; min-height: 34px;
+}
+.appearance-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+dialog.appearance-panel {
+  position: fixed; inset: 78px 12px auto auto; margin: 0;
+  width: min(340px,calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 90px);
+  overflow: auto; color: var(--fg); background: var(--field); border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: 0 16px 48px #0006;
+  padding: 16px; font: inherit; text-align: left;
+}
+dialog.appearance-panel[open] { display: grid; gap: 9px; }
+dialog.appearance-panel::backdrop { background: rgb(0 0 0/.08); }
+.appearance-title,.appearance-range-label,.appearance-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.appearance-title h2 { font-size: 18px; margin: 0; font-weight: 650; }
+.appearance-panel label { color: var(--appearance-muted); font-size: 12px; font-weight: 600; }
+.appearance-panel select { width: 100%; min-height: 36px; }
+.appearance-preview { height: 84px; border: 1px solid var(--line); border-radius: 7px; background: var(--appearance-bg) center 45%/cover no-repeat; }
+.appearance-range-label output { color: var(--gold); font-variant-numeric: tabular-nums; }
+.appearance-panel input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; padding: 0; cursor: pointer; }
+.appearance-actions button { min-height: 36px; }
+.appearance-actions [data-action="done"] { color: var(--appearance-bg); background: var(--gold); font-weight: 650; }
+.appearance-actions [data-action="reset"] { color: var(--gold); }
+@media(max-width:700px) {
+  #appearance-open { font-size: 11px; padding: 5px 7px; gap: 4px; }
+  dialog.appearance-panel { inset: 61px 8px auto; width: auto; max-height: calc(100dvh - 72px); }
+}
+@media(max-width:370px) { header .release { display: none; } }
+@media(max-height:540px) and (min-width:701px) { dialog.appearance-panel { inset-block-start: 60px; max-height: calc(100dvh - 72px); } }
+
+dialog.appearance-panel select,dialog.appearance-panel button{background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit;font-size:13px}
+dialog.appearance-panel [data-action="done"]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+dialog.appearance-panel [data-action="reset"]{color:var(--gold)}
+dialog.appearance-panel :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:1180px){.cin-header{flex-wrap:wrap}.cin-header-actions{margin-left:auto}}
+@media(max-width:640px){.cin-header-actions{flex-wrap:wrap;max-width:100%}.cin-header #appearance-open{min-height:30px;padding:5px 7px}.cin-header .cin-outline{min-width:0}.cin-header .cin-brand{max-width:100%}}
+@media(max-width:380px){.cin-header-actions{flex:0 1 100%;justify-content:flex-end}}
